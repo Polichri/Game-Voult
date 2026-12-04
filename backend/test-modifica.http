@@ -1,0 +1,19 @@
+# Modifichiamo temporaneamente Minecraft
+PUT http://localhost:3001/api/giochi/1
+Content-Type: application/json
+
+{
+    "titolo": "Minecraft Bedrock",
+    "piattaforma_id": 3
+}
+
+###
+
+# Ripristiniamo il gioco originale
+PUT http://localhost:3001/api/giochi/1
+Content-Type: application/json
+
+{
+    "titolo": "Minecraft",
+    "piattaforma_id": 1
+}

@@ -1,0 +1,644 @@
+/* =========================
+   COLORI DELL'APPLICAZIONE
+   ========================= */
+
+:root {
+    --panel: #181824;
+    --purple: #7c3aed;
+    --purple-light: #c4b5fd;
+    --border: #342d43;
+    --text: #f1f0f7;
+    --muted: #a5a3b8;
+    --green: #4ade80;
+    --yellow: #fbbf24;
+    --red: #f87171;
+}
+
+/* CONTENITORE PRINCIPALE */
+
+main {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+/* =========================
+   INTESTAZIONE
+   ========================= */
+
+main > header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 22px;
+    align-items: center;
+    padding: 30px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(
+        120deg,
+        #301b50,
+        #181824
+    );
+}
+
+main > header::before {
+    content: "🎮";
+    display: grid;
+    place-items: center;
+    grid-row: span 2;
+    width: 76px;
+    height: 76px;
+    background: var(--purple);
+    border-radius: 18px;
+    font-size: 38px;
+    box-shadow: 0 0 25px #7c3aed55;
+}
+
+header h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: var(--muted);
+    margin: 5px 0 0;
+}
+
+/* =========================
+   STATISTICHE
+   ========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+}
+
+.stat-card span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.stat-card strong {
+    font-size: 34px;
+}
+
+.stat-total {
+    color: var(--purple-light);
+    border-top: 3px solid var(--purple);
+}
+
+.stat-completed {
+    color: var(--green);
+    border-top: 3px solid var(--green);
+}
+
+.stat-playing {
+    color: var(--yellow);
+    border-top: 3px solid var(--yellow);
+}
+
+.stat-pending {
+    color: #aab4c7;
+    border-top: 3px solid #aab4c7;
+}
+
+/* =========================
+   BARRA DI COMPLETAMENTO
+   ========================= */
+
+.progress-panel {
+    padding: 22px;
+    margin-bottom: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.progress-heading h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.progress-heading strong {
+    font-size: 23px;
+    color: var(--purple-light);
+}
+
+.progress-track {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #343040;
+}
+
+.progress-track::-webkit-progress-bar {
+    background: #343040;
+    border-radius: 20px;
+}
+
+.progress-track::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #c084fc
+    );
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+.progress-track::-moz-progress-bar {
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #c084fc
+    );
+    border-radius: 20px;
+}
+
+.progress-panel p {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================
+   MODULO DI INSERIMENTO
+   ========================= */
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    padding: 25px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+form h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 12px;
+    font-size: 21px;
+}
+
+form label {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+form label[for="titolo"] {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+form label[for="piattaforma"] {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+form > input {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+form > select {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+form > button[type="submit"]:last-of-type {
+    grid-column: 1 / -1;
+}
+
+/* =========================
+   INPUT E MENU A TENDINA
+   ========================= */
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    background: #10101b;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #9693a8;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 3px #7c3aed30;
+}
+
+/* =========================
+   PULSANTI
+   ========================= */
+
+button {
+    padding: 11px 18px;
+    color: white;
+    background: var(--purple);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: background 0.2s,
+                transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #6d28d9;
+    transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 3px;
+}
+
+form button[type="button"] {
+    background: #292637;
+    border-color: var(--border);
+}
+
+/* =========================
+   RICERCA E FILTRI
+   ========================= */
+
+.filters-panel {
+    padding: 25px;
+    margin-bottom: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.filters-panel h2 {
+    margin: 0 0 20px;
+    font-size: 21px;
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.filter-field label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.reset-button {
+    margin-top: 18px;
+    background: #292637;
+    color: var(--purple-light);
+    border-color: var(--border);
+}
+
+.reset-button:hover:not(:disabled) {
+    background: #392b50;
+}
+
+/* =========================
+   INTESTAZIONE CATALOGO
+   ========================= */
+
+.catalog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.catalog-heading h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.catalog-heading p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.catalog-heading > span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* GRIGLIA DEI VIDEOGIOCHI */
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(260px, 1fr)
+    );
+    gap: 18px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* =========================
+   SCHEDE DEI VIDEOGIOCHI
+   ========================= */
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: transform 0.2s,
+                border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+    box-shadow: 0 8px 24px #00000040;
+}
+
+.game-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    border-radius: 11px;
+    background: linear-gradient(
+        135deg,
+        #39245c,
+        #241a3a
+    );
+    font-size: 46px;
+}
+
+.game-card h2 {
+    margin: 3px 0;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.game-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.game-id,
+.game-platform {
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #242334;
+}
+
+/* =========================
+   COLORI DEGLI STATI
+   ========================= */
+
+.game-status {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 7px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 7px;
+}
+
+.game-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-pending {
+    color: #aab4c7;
+    background: #273041;
+}
+
+.status-playing {
+    color: var(--yellow);
+    background: #fbbf2415;
+}
+
+.status-completed {
+    color: var(--green);
+    background: #4ade8015;
+}
+
+/* =========================
+   CONTROLLI DELLE SCHEDE
+   ========================= */
+
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.game-controls label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.card-actions button {
+    padding: 11px 8px;
+}
+
+.edit-button {
+    background: #302345;
+    color: var(--purple-light);
+    border-color: #543780;
+}
+
+.edit-button:hover:not(:disabled) {
+    background: #493068;
+}
+
+.delete-button {
+    background: #351e2a;
+    color: #fca5a5;
+    border-color: #65303e;
+}
+
+.delete-button:hover:not(:disabled) {
+    background: #7f1d1d;
+    color: white;
+}
+
+/* =========================
+   ERRORI E RISULTATI VUOTI
+   ========================= */
+
+.error {
+    grid-column: 1 / -1;
+    padding: 14px;
+    background: #351e2a;
+    color: #fca5a5;
+    border: 1px solid #65303e;
+    border-radius: 10px;
+    margin: 8px 0 20px;
+}
+
+.empty-message {
+    padding: 45px;
+    text-align: center;
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+}
+
+/* =========================
+   PIE DI PAGINA
+   ========================= */
+
+.app-footer {
+    margin-top: 35px;
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+/* =========================
+   GRAFICA RESPONSIVE
+   ========================= */
+
+@media (max-width: 1000px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filters-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    main {
+        padding: 16px;
+    }
+
+    main > header {
+        padding: 20px;
+        column-gap: 14px;
+    }
+
+    main > header::before {
+        width: 52px;
+        height: 52px;
+        font-size: 26px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card strong {
+        font-size: 27px;
+    }
+
+    .filters-grid,
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-panel {
+        padding: 18px;
+    }
+
+    .reset-button {
+        width: 100%;
+    }
+
+    .catalog-heading h2 {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+    .game-card:hover,
+    button:hover {
+        transform: none;
+    }
+}

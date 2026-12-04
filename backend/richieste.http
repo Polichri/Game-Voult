@@ -1,0 +1,49 @@
+# 1 - Visualizziamo i videogiochi
+GET http://localhost:3001/api/giochi
+
+###
+
+# 2 - Visualizziamo le piattaforme
+GET http://localhost:3001/api/piattaforme
+
+###
+
+# 3 - Inseriamo un gioco di prova
+POST http://localhost:3001/api/giochi
+Content-Type: application/json
+
+{
+    "titolo": "GTA V",
+    "piattaforma_id": 1
+}
+
+###
+
+# 4 - Modifichiamo il gioco
+PUT http://localhost:3001/api/giochi/7
+Content-Type: application/json
+
+{
+    "titolo": "GTA V Online",
+    "piattaforma_id": 3
+}
+
+###
+
+# 5 - Cambiamo lo stato
+PATCH http://localhost:3001/api/giochi/7/stato
+Content-Type: application/json
+
+{
+    "stato": "in corso"
+}
+
+###
+
+# 6 - Eliminiamo il gioco di prova
+DELETE http://localhost:3001/api/giochi/7
+
+###
+
+# 7 - Verifica finale
+GET http://localhost:3001/api/giochi

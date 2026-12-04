@@ -1,0 +1,67 @@
+/* Impostazioni generali del sito */
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f1f0f7;
+    background-color: #0d0d17;
+    color-scheme: dark;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Calcolo corretto delle dimensioni */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Sfondo generale */
+
+body {
+    margin: 0;
+    min-width: 280px;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at top,
+        #211431 0%,
+        #0d0d17 55%
+    );
+}
+
+/* Dimensioni dell'applicazione */
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Font degli elementi interattivi */
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* Cursore dei pulsanti */
+
+button {
+    cursor: pointer;
+}
+
+/* Elementi disabilitati */
+
+button:disabled,
+input:disabled,
+select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Selezione del testo */
+
+::selection {
+    background: #7c3aed;
+    color: white;
+}

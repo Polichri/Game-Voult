@@ -1,0 +1,108 @@
+# 1 - Titolo vuoto
+POST http://localhost:3001/api/giochi
+Content-Type: application/json
+
+{"titolo": "", "piattaforma_id": 1}
+
+###
+
+# 2 - Titolo contenente solo spazi
+POST http://localhost:3001/api/giochi
+Content-Type: application/json
+
+{"titolo": "   ", "piattaforma_id": 1}
+
+###
+
+# 3 - Titolo mancante
+POST http://localhost:3001/api/giochi
+Content-Type: application/json
+
+{"piattaforma_id": 1}
+
+###
+
+# 4 - Titolo numerico
+POST http://localhost:3001/api/giochi
+Content-Type: application/json
+
+{"titolo": 123, "piattaforma_id": 1}
+
+###
+
+# 5 - Piattaforma inesistente
+POST http://localhost:3001/api/giochi
+Content-Type: application/json
+
+{"titolo": "Gioco di prova", "piattaforma_id": 99999}
+
+###
+
+# 6 - Piattaforma mancante
+POST http://localhost:3001/api/giochi
+Content-Type: application/json
+
+{"titolo": "Gioco di prova"}
+
+###
+
+# 7 - Modifica con titolo vuoto
+PUT http://localhost:3001/api/giochi/1
+Content-Type: application/json
+
+{"titolo": "", "piattaforma_id": 1}
+
+###
+
+# 8 - Modifica con piattaforma non valida
+PUT http://localhost:3001/api/giochi/1
+Content-Type: application/json
+
+{"titolo": "Minecraft", "piattaforma_id": 99999}
+
+###
+
+# 9 - Modifica di un gioco inesistente
+PUT http://localhost:3001/api/giochi/99999
+Content-Type: application/json
+
+{"titolo": "Gioco di prova", "piattaforma_id": 1}
+
+###
+
+# 10 - Stato non valido
+PATCH http://localhost:3001/api/giochi/1/stato
+Content-Type: application/json
+
+{"stato": "finito"}
+
+###
+
+# 11 - Cambio stato di un gioco inesistente
+PATCH http://localhost:3001/api/giochi/99999/stato
+Content-Type: application/json
+
+{"stato": "completato"}
+
+###
+
+# 12 - Eliminazione di un gioco inesistente
+DELETE http://localhost:3001/api/giochi/99999
+
+###
+
+# 13 - ID non valido
+DELETE http://localhost:3001/api/giochi/abc
+
+###
+
+# 14 - JSON malformato
+POST http://localhost:3001/api/giochi
+Content-Type: application/json
+
+{"titolo":
+
+###
+
+# 15 - Verifica finale
+GET http://localhost:3001/api/giochi
